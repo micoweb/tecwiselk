@@ -179,7 +179,7 @@
   </main>
 
   <footer><a class="brand footer-brand" href="#home"><img src="logo.png" id="logoImg">TecWise<span
-          class="brand-dot">.</span>LK</span></a><span>Technology, refined.</span><span>© <span id="year"></span>
+        class="brand-dot">.</span>LK</span></a><span>Technology, refined.</span><span>© <span id="year"></span>
       TecWise.LK</span></footer>
 
   <div class="search-panel" id="searchPanel" aria-hidden="true">
@@ -224,7 +224,22 @@
               placeholder="you@example.com"></label><label class="full-field">Order note
             <small>(optional)</small><textarea name="note" rows="2" placeholder="Any extra details…"></textarea></label>
         </div>
-        <div class="checkout-total"><span>Order subtotal</span><b id="checkoutTotal">LKR 0</b></div>
+        <div class="cart-summary">
+  <div class="summary-row">
+    <span>Subtotal</span>
+    <span id="cartSubtotal">LKR 0</span>
+  </div>
+
+  <div class="summary-row">
+    <span>Delivery Fee</span>
+    <span id="cartDeliveryFee">LKR 0</span>
+  </div>
+
+  <div class="summary-row total-row">
+    <span>Total</span>
+    <span id="checkoutTotal">LKR 0</span>
+  </div>
+</div>
         <div class="checkout-actions single-checkout"><button class="btn btn-dark" type="submit"
             id="whatsappCheckout">Send complete order to WhatsApp ↗</button></div>
         <p class="form-message" id="checkoutMessage" role="status"></p><small class="privacy-note">Your details are used
