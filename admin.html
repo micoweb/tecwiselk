@@ -1,255 +1,95 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#101112">
-  <link rel="icon" type="image/x-icon" href="logo.png">
-  <meta name="description"
-    content="Discover premium tech gadgets at TecWise.LK. Earbuds, headphones, power banks and more.">
-  <title>TecWise.LK — Technology, Refined.</title>
+  <title>TecWise.LK — Admin Portal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="admin.js" defer></script>
 </head>
-
 <body>
-  <div class="announcement">Islandwide delivery · Secure ordering · Curated tech essentials</div>
-  <header class="site-header">
-    <a class="brand" href="#home" aria-label="TecWise home"><img src="logo.png" id="logoImg"><span>TecWise<span
-          class="brand-dot">.</span>LK</span></a>
-    <nav class="desktop-nav" aria-label="Main navigation">
-      <a href="#shop">Shop</a><a href="#categories">Categories</a><a href="#why">Why TecWise</a>
-    </nav>
-    <div class="header-actions">
-      <button class="icon-btn search-toggle" aria-label="Search" id="searchToggle">⌕</button>
-      <button class="cart-trigger" id="cartOpen" aria-label="Open cart"><span class="cart-icon">Bag</span><span
-          class="cart-count" id="cartCount">0</span></button>
-      <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
-    </div>
-  </header>
+  <div class="login-screen" id="loginScreen">
+    <form class="login-card" id="loginForm">
+      <div class="brand-mark">T<span>.</span></div>
+      <p class="eyebrow">TECWISE.LK CONTROL CENTRE</p>
+      <h1>Welcome <em>back.</em></h1>
+      <p class="muted">Sign in with your authorised administrator account.</p>
+      <label>Email address<input type="email" name="email" autocomplete="username" required placeholder="admin@example.com"></label>
+      <label>Password<input type="password" name="password" autocomplete="current-password" required placeholder="Your password"></label>
+      <button class="primary-btn full" type="submit" id="loginButton">Sign in to dashboard <span>↗</span></button>
+      <p class="notice" id="loginMessage" role="status"></p>
+      <a class="back-link" href="./">← Back to store</a>
+    </form>
+  </div>
 
-  <main id="home">
-    <section class="hero">
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="eyebrow-line"></span> DISCOVER YOUR NEXT FAVOURITE GADGET</div>
-        <h1>Small upgrades.<br><em>Big difference.</em></h1>
-        <p>Explore clever tech finds, everyday essentials and accessories picked to make life a little easier.</p>
-        <div class="hero-actions"><a class="btn btn-light" href="#shop">Explore collection <span>↗</span></a><a
-            class="text-link" href="#categories">Browse categories</a></div>
-        <div class="hero-note"><span class="pulse"></span> Find the tech that fits your everyday.</div>
+  <div class="app-shell" id="appShell" hidden>
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="./"><span class="brand-icon">T<span>.</span></span><span>TecWise<small>ADMIN PORTAL</small></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-item active" type="button"><span>▦</span> Products <small id="navProductCount">0</small></button>
+      <div class="sidebar-bottom">
+        <div class="admin-profile"><div class="avatar">TW</div><div><b>Administrator</b><small id="adminEmail">Signed in</small></div></div>
+        <button class="nav-item signout" id="signOutButton" type="button"><span>↪</span> Sign out</button>
+        <a class="store-link" href="./" target="_blank" rel="noopener">View live store ↗</a>
       </div>
-      <div class="hero-visual">
-        <div class="hero-orbit orbit-one"></div>
-        <div class="hero-orbit orbit-two"></div>
-        <div class="hero-glow"></div>
-        <div class="hero-product">
-          <div class="hero-case">
-            <div class="case-lid"></div>
-            <div class="case-light"></div>
-            <div class="earbud earbud-left"></div>
-            <div class="earbud earbud-right"></div>
-          </div>
-          <div class="hero-product-label"><span>TW / 001</span><b>Sound, untangled.</b><small>WIRELESS AUDIO
-              SERIES</small></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Open menu">☰</button>
+        <div><span class="eyebrow">CONTROL CENTRE / CATALOGUE</span><h2>Products</h2></div>
+        <div class="topbar-right"><span class="live-dot">Connected</span><button class="outline-btn" id="refreshButton" type="button">↻ Refresh</button></div>
+      </header>
+
+      <section class="welcome-row">
+        <div><h1>Manage your <em>collection.</em></h1><p class="muted">Add products, update prices and keep your stock in sync with your store.</p></div>
+        <button class="primary-btn" id="newProductButton" type="button">＋ Add product</button>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat-card"><span>Total products</span><b id="totalProducts">—</b><small>In your catalogue</small></article>
+        <article class="stat-card"><span>Active products</span><b id="activeProducts">—</b><small>Visible in the store</small></article>
+        <article class="stat-card"><span>Low stock</span><b id="lowStockProducts">—</b><small>5 units or fewer</small></article>
+        <article class="stat-card"><span>Out of stock</span><b id="outStockProducts">—</b><small>Needs restocking</small></article>
+      </section>
+
+      <section class="catalogue-card">
+        <div class="catalogue-head"><div><h3>Your products</h3><p class="muted">Manage the products shown on TecWise.LK.</p></div><span class="result-pill" id="resultCount">Loading…</span></div>
+        <div class="toolbar"><div class="search-field"><span>⌕</span><input id="searchProducts" type="search" placeholder="Search products or categories…"></div>
+          <select id="statusFilter" aria-label="Filter products"><option value="all">All products</option><option value="active">Active</option><option value="inactive">Inactive</option><option value="low">Low stock</option><option value="out">Out of stock</option></select>
         </div>
-        <div class="float-chip chip-top">PURE SOUND <span>●</span></div>
-        <div class="float-chip chip-bottom">DESIGNED FOR DAILY LIFE</div>
-      </div>
-      <div class="hero-bottom"><span>01 / 03 — FEATURED COLLECTION</span><span>SCROLL TO DISCOVER ↓</span></div>
-    </section>
-
-    <section class="trust-strip">
-      <div><b>01</b><span>Curated products</span></div>
-      <div><b>02</b><span>Great everyday value</span></div>
-      <div><b>03</b><span>Islandwide delivery</span></div>
-      <div><b>04</b><span>Friendly support</span></div>
-    </section>
-
-
-    <section class="finder-section" id="gadgetFinder">
-      <div class="finder-intro">
-        <div class="eyebrow dark-eyebrow">NOT SURE WHAT TO PICK?</div>
-        <h2>Find your <em>kind of tech.</em></h2>
-        <p>Tell us what matters most. We'll point you towards a good place to start.</p>
-      </div>
-      <div class="finder-panel">
-        <div class="finder-step"><span>01 / YOUR EVERYDAY</span><b>What are you shopping for?</b></div>
-        <div class="finder-options" id="finderOptions">
-          <button class="finder-option active" data-finder="Earbuds"><span class="finder-icon">◖</span><b>Music on the
-              move</b><small>Earbuds & audio</small></button>
-          <button class="finder-option" data-finder="Power Banks"><span class="finder-icon">ϟ</span><b>Power that keeps
-              up</b><small>Power banks & charging</small></button>
-          <button class="finder-option" data-finder="Headphones"><span class="finder-icon">◉</span><b>Focus & deep
-              listening</b><small>Headphones</small></button>
-          <button class="finder-option" data-finder="Accessories"><span class="finder-icon">✳</span><b>Upgrade my
-              setup</b><small>Everyday accessories</small></button>
-        </div>
-        <div class="finder-result" id="finderResult"><span>OUR PICK FOR YOU</span><b>Explore wireless earbuds</b><button
-            data-finder-go="Earbuds">Show me ↗</button></div>
-      </div>
-    </section>
-    <section class="bundle-section">
-      <div class="bundle-copy">
-        <div class="eyebrow">BUILD YOUR EVERYDAY KIT</div>
-        <h2>Better together.<br><em>Made for your day.</em></h2>
-        <p>Choose a few essentials, add them to one bag and send your complete order through WhatsApp.</p><a
-          href="#shop" class="btn btn-light">Build your kit ↗</a>
-      </div>
-      <div class="bundle-art">
-        <div class="bundle-disc"></div>
-        <div class="bundle-product bundle-one">TW<span>01</span></div>
-        <div class="bundle-product bundle-two">POWER<span>20K</span></div>
-        <div class="bundle-product bundle-three">AUDIO</div>
-        <div class="bundle-sticker">YOUR<br>DAILY<br>UPGRADE ✳</div>
-      </div>
-    </section>
-
-    <section class="section categories-section" id="categories">
-      <div class="section-heading">
-        <div>
-          <div class="eyebrow dark-eyebrow">FIND YOUR FIT</div>
-          <h2>Explore by <em>category.</em></h2>
-        </div>
-        <p>Explore the essentials. Find your favourite. Add it to your bag.</p>
-      </div>
-      <div class="category-grid">
-        <button class="category-card cat-a" data-category="Earbuds"><span class="category-index">01 / AUDIO</span><span
-            class="category-art earbuds-art"><i></i><i></i></span><span
-            class="category-bottom"><b>Earbuds</b><span>Explore ↗</span></span></button>
-        <button class="category-card cat-b" data-category="Headphones"><span class="category-index">02 /
-            AUDIO</span><span class="category-art headphone-art"><i></i></span><span
-            class="category-bottom"><b>Headphones</b><span>Explore ↗</span></span></button>
-        <button class="category-card cat-c" data-category="Power Banks"><span class="category-index">03 /
-            POWER</span><span class="category-art power-art"><i></i><i></i></span><span class="category-bottom"><b>Power
-              banks</b><span>Explore ↗</span></span></button>
-        <button class="category-card cat-d" data-category="Accessories"><span class="category-index">04 /
-            EVERYDAY</span><span class="category-art cable-art">⌁</span><span
-            class="category-bottom"><b>Accessories</b><span>Explore ↗</span></span></button>
-      </div>
-    </section>
-
-    <section class="section shop-section" id="shop">
-      <div class="section-heading shop-heading">
-        <div>
-          <div class="eyebrow dark-eyebrow">THE TecWise EDIT</div>
-          <h2>The good stuff.<br><em>All in one place.</em></h2>
-        </div><a class="text-link dark-link" href="#shop" id="viewAll">View all products ↗</a>
-      </div>
-      <div class="shop-toolbar">
-        <div class="filter-tabs" id="filterTabs"><button class="active" data-filter="All">All products</button><button
-            data-filter="Earbuds">Earbuds</button><button data-filter="Headphones">Headphones</button><button
-            data-filter="Power Banks">Power banks</button><button data-filter="Accessories">Accessories</button></div>
-        <span class="result-count" id="resultCount">Loading collection…</span>
-      </div>
-      <div class="product-grid" id="productGrid">
-        <div class="loading-card">Preparing your collection<span>✳</span></div>
-        <div class="loading-card">Preparing your collection<span>✳</span></div>
-        <div class="loading-card">Preparing your collection<span>✳</span></div>
-        <div class="loading-card">Preparing your collection<span>✳</span></div>
-      </div>
-      <div class="empty-state" id="emptyState" hidden>
-        <div>✳</div>
-        <h3>Nothing here just yet.</h3>
-        <p>Try another category or check back soon.</p>
-      </div>
-    </section>
-
-    <section class="feature-band" id="why">
-      <div class="feature-symbol">T<span>.</span></div>
-      <div>
-        <div class="eyebrow">THE TecWise PROMISE</div>
-        <h2>Less noise.<br><em>More of what matters.</em></h2>
-      </div>
-      <p>We believe great technology should feel effortless. Discover useful, thoughtfully chosen essentials that make
-        everyday moments work better.</p>
-    </section>
-    <section class="newsletter">
-      <div>
-        <div class="eyebrow dark-eyebrow">STAY IN THE LOOP</div>
-        <h2>Good things are <em>loading.</em></h2>
-        <p>New arrivals, useful finds and updates from TecWise.LK.</p>
-      </div><a class="btn btn-dark" href="https://wa.me/" target="_blank" rel="noopener">Talk to us on WhatsApp ↗</a>
-    </section>
-  </main>
-
-  <footer><a class="brand footer-brand" href="#home"><img src="logo.png" id="logoImg">TecWise<span
-        class="brand-dot">.</span>LK</span></a><span>Technology, refined.</span><span>© <span id="year"></span>
-      TecWise.LK</span></footer>
-
-  <div class="search-panel" id="searchPanel" aria-hidden="true">
-    <div class="search-box"><span>⌕</span><input id="searchInput" type="search"
-        placeholder="Search earbuds, power banks…" autocomplete="off"><button id="searchClose"
-        aria-label="Close search">×</button></div>
-  </div>
-  <div class="overlay" id="overlay"></div>
-  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" aria-hidden="true">
-    <div class="drawer-head">
-      <div><span class="eyebrow dark-eyebrow">YOUR SELECTION</span>
-        <h2>Your bag <span id="drawerCount">(0)</span></h2>
-      </div><button class="close-btn" id="cartClose" aria-label="Close cart">×</button>
-    </div>
-    <div class="cart-items" id="cartItems">
-      <div class="cart-empty">Your bag is waiting for something good.</div>
-    </div>
-    <div class="cart-footer">
-      <div class="subtotal-row"><span>Subtotal</span><b id="cartSubtotal">LKR 0</b></div><small>Delivery charges, if
-        applicable, are confirmed with your order.</small><button class="btn btn-dark checkout-btn"
-        id="checkoutOpen">Checkout on WhatsApp <span>↗</span></button><button class="text-link continue-shopping"
-        id="continueShopping">Continue shopping</button>
-    </div>
-  </aside>
-
-  <div class="modal-wrap" id="productModal" aria-hidden="true">
-    <div class="modal-card product-modal"><button class="close-btn modal-close" data-close="productModal">×</button>
-      <div id="productModalContent"></div>
-    </div>
-  </div>
-  <div class="modal-wrap" id="checkoutModal" aria-hidden="true">
-    <div class="modal-card checkout-modal"><button class="close-btn modal-close" data-close="checkoutModal">×</button>
-      <div class="eyebrow dark-eyebrow">ALMOST YOURS</div>
-      <h2>Complete your <em>order.</em></h2>
-      <p class="modal-intro">Add your delivery details. We’ll prepare your complete order in WhatsApp.</p>
-      <form id="checkoutForm">
-        <div class="form-grid"><label>Full name<input name="name" required placeholder="Your name"></label><label>Phone
-            number<input name="phone" required inputmode="tel" placeholder="07X XXX XXXX"></label><label
-            class="full-field">Delivery address<textarea name="address" required rows="2"
-              placeholder="House number, street, area"></textarea></label><label>Nearest city<input name="city" required
-              placeholder="e.g. Negombo"></label><label>Email <small>(optional)</small><input name="email" type="email"
-              placeholder="you@example.com"></label><label class="full-field">Order note
-            <small>(optional)</small><textarea name="note" rows="2" placeholder="Any extra details…"></textarea></label>
-        </div>
-        <div class="cart-summary">
-  <div class="summary-row">
-    <span>Subtotal</span>
-    <span id="cartSubtotal">LKR 0</span>
+        <div class="table-wrap"><table><thead><tr><th>PRODUCT</th><th>CATEGORY</th><th>PRICE</th><th>STOCK</th><th>STATUS</th><th></th></tr></thead><tbody id="productRows"><tr><td colspan="6" class="empty-cell">Loading your catalogue…</td></tr></tbody></table></div>
+        <div class="table-foot"><span id="tableSummary">Your catalogue</span><span>Synced with Supabase</span></div>
+      </section>
+      <footer>TECWISE.LK <span>·</span> Technology, refined.</footer>
+    </main>
   </div>
 
-  <div class="summary-row">
-    <span>Delivery Fee</span>
-    <span id="cartDeliveryFee">LKR 0</span>
-  </div>
-
-  <div class="summary-row total-row">
-    <span>Total</span>
-    <span id="checkoutTotal">LKR 0</span>
-  </div>
-</div>
-        <div class="checkout-actions single-checkout"><button class="btn btn-dark" type="submit"
-            id="whatsappCheckout">Send complete order to WhatsApp ↗</button></div>
-        <p class="form-message" id="checkoutMessage" role="status"></p><small class="privacy-note">Your details are used
-          only to process this order.</small>
-      </form>
-    </div>
+  <div class="modal-backdrop" id="productModal" aria-hidden="true">
+    <form class="product-form" id="productForm">
+      <div class="modal-head"><div><span class="eyebrow">CATALOGUE MANAGEMENT</span><h2 id="formTitle">Add a product</h2></div><button class="icon-close" type="button" id="closeModal" aria-label="Close">×</button></div>
+      <input type="hidden" name="id">
+      <div class="form-grid">
+        <label class="span-2">Product name<input name="name" required maxlength="160" placeholder="e.g. AirBeat Pro Earbuds"></label>
+        <label>Category<select name="category" required><option>Earbuds</option><option>Headphones</option><option>Power Banks</option><option>Accessories</option></select></label>
+        <label>Price (LKR)<input name="price" type="number" min="0" step="0.01" required placeholder="8990"></label>
+        <label>Old price (LKR)<input name="old_price" type="number" min="0" step="0.01" placeholder="10990"></label>
+        <label>Stock quantity<input name="stock" type="number" min="0" step="1" required value="1"></label>
+        <label class="span-2">Product image URL<input name="image_url" type="url" placeholder="https://example.com/product.jpg"></label>
+        <label class="span-2">Description<textarea name="description" rows="3" placeholder="Tell customers about this product…"></textarea></label>
+        <label class="check-label"><input name="featured" type="checkbox"> Featured product</label>
+        <label class="check-label"><input name="is_active" type="checkbox" checked> Visible in store</label>
+      </div>
+      <div class="form-error" id="formMessage" role="status"></div>
+      <div class="modal-actions"><button class="outline-btn" type="button" id="cancelModal">Cancel</button><button class="primary-btn" type="submit" id="saveProductButton">Save product <span>↗</span></button></div>
+    </form>
   </div>
   <div class="toast" id="toast" role="status"></div>
-  <script src="config.js"></script>
-  <script src="app.js"></script>
 </body>
-
 </html>
