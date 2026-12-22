@@ -148,7 +148,7 @@
  }
 
  .cart-count {
-     background: #d7ff3f;
+     background: #c391e3;
      border-radius: 50%;
      width: 20px;
      height: 20px;
@@ -165,7 +165,7 @@
 
  .hero {
      min-height: 610px;
-     background: #111315;
+     background: #341641;
      color: #fff;
      position: relative;
      overflow: hidden;
@@ -179,7 +179,7 @@
      content: "";
      position: absolute;
      inset: 0;
-     background: radial-gradient(ellipse at 72% 45%, #323638 0%, #1b1e20 35%, #111315 72%);
+     background: radial-gradient(ellipse at 72% 45%, #312e44 0%, #23104c 35%, #0b0017 72%);
      pointer-events: none
  }
 
@@ -217,7 +217,7 @@
  .newsletter h2 em,
  .checkout-modal h2 em {
      font-style: normal;
-     color: #caff36
+     color: #6536ff
  }
 
  .hero-copy>p {
@@ -253,8 +253,8 @@
  }
 
  .btn-light {
-     background: #d7ff3f;
-     color: #111
+     background: #af3fff;
+     color: #ffffff
  }
 
  .btn-dark {
@@ -521,7 +521,7 @@
 
  .section-heading h2 em,
  .newsletter h2 em {
-     color: #9bbd19
+     color: #2119bd
  }
 
  .section-heading>p {
@@ -746,7 +746,7 @@
  }
 
  .product-image {
-     height: 245px;
+     height: 100%;
      width: 100%;
      background: #e9ece9;
      border: 0;
@@ -775,7 +775,8 @@
      padding: 7px 9px;
      font-size: 7px;
      letter-spacing: .1em;
-     font-weight: 700
+     font-weight: 700;
+     border-radius: 30px;
  }
 
  .quick-view {
@@ -906,7 +907,7 @@
  .feature-symbol {
      font: 800 100px Manrope;
      
-     color: #d7ff3f
+     color: #3f85ff
  }
 
  .feature-symbol span {
@@ -1048,7 +1049,8 @@
  .cart-item-info {
      display: flex;
      flex-direction: column;
-     gap: 7px
+     gap: 7px;
+     
  }
 
  .cart-item-info>b {
@@ -1161,12 +1163,13 @@
  }
 
  .modal-card {
-     background: #fff;
+     background: #ffffffd7;
      position: relative;
      width: min(850px, 100%);
      max-height: calc(100dvh - 40px);
      overflow: auto;
-     padding: 35px
+     padding: 35px;
+     backdrop-filter: blur(5px);
  }
 
  .modal-close {
@@ -1188,7 +1191,7 @@
  .product-detail-image {
      background: #f0f1ee;
      min-height: 360px;
-      border-radius: 15px;
+      border-radius: 20px;
     
  }
 
@@ -1197,7 +1200,7 @@
      height: 100%;
      min-height: 360px;
      object-fit: cover;
-      border-radius: 15px;
+      border-radius: 20px;
  }
 
  .product-detail-copy h2 {
@@ -1219,7 +1222,12 @@
      font-size: 12px;
      line-height: 1.8;
      color: #777;
-     margin: 22px 0
+     margin: 22px 0;
+    white-space: normal;   
+  word-wrap: break-word;  
+  overflow-wrap: break-word;
+  word-break: break-word;   /
+  
  }
 
  .stock-note {
@@ -1380,16 +1388,19 @@
  .toast {
      position: fixed;
      z-index: 90;
-     bottom: 25px;
+     bottom: 15px;
      left: 50%;
      transform: translate(-50%, 20px);
-     background: #151819;
+     background: #311efb59;
+     backdrop-filter: blur(10px);
      color: #fff;
      padding: 13px 20px;
      font-size: 11px;
      opacity: 0;
      pointer-events: none;
-     transition: .25s
+     transition: .25s;
+     border-radius: 30px;
+     font-weight: 900;
  }
 
  .toast.show {
@@ -1685,7 +1696,7 @@
 
      .product-detail-image,
      .product-detail-image img {
-         min-height: 230px;
+        
          height: 230px
      }
 
@@ -1858,7 +1869,7 @@
  }
 
  .bundle-section {
-     background: #171b1c;
+     background: #0e0f1a;
      color: #fff;
      min-height: 390px;
      padding: 70px clamp(24px, 10vw, 150px);
@@ -1969,9 +1980,9 @@
      right: 12px;
      width: calc(100% - 24px);
      border: 0;
-     background: #d5ff3fd4;
+     background: #723fffd4;
      backdrop-filter: blur(10px);
-     color: #111315;
+     color: #c8ccd0;
      padding: 14px 17px;
      border-radius: 30px;
      box-shadow: 0 10px 35px #0003;
@@ -2066,4 +2077,19 @@
      .cart-drawer {
          padding-bottom: 18px
      }
+ }
+
+.cart-summary{
+    margin-top: 20px;
+    margin-bottom: 15px;
+}
+
+.summary-row{
+    font-family: "Bebas Neue", sans-serif;
+    font-size: 15px;
+ }
+
+ .summary-row strong{
+   font-size: 20px;
+    
  }
